@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMMERCE WORLD | VIP Premium Test Portal</title>
+<style>
+:root{--navy:#180b3a;--blue:#6d28d9;--bg:#100b24;--ink:#f8f5ff;--muted:#c4b8e8;--line:#49366f;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 5%,#442078 0,transparent 32%),radial-gradient(circle at 95% 20%,#123c78 0,transparent 30%),linear-gradient(135deg,#100b24,#171033 55%,#071b35);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(115deg,#5b21b6 0%,#9333ea 35%,#db2777 68%,#f59e0b 100%);color:white;padding:28px 16px;text-align:center;box-shadow:0 10px 35px #0008;border-bottom:2px solid #f9d66b}
+header h1{margin:0;font-size:clamp(27px,5vw,38px);letter-spacing:2px;text-shadow:0 3px 14px #260044}header p{margin:7px 0 0;color:#fff2cf;font-weight:600;letter-spacing:.4px}
+main{max-width:900px;margin:22px auto;padding:0 14px}.card{background:linear-gradient(145deg,#21163f,#17112f 60%,#132342);border:1px solid #7655a8;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 12px 32px #0006,inset 0 1px 0 #ffffff12}
+h2{margin:0 0 14px;font-size:21px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+button,.btn{border:1px solid #ffffff20;border-radius:11px;background:linear-gradient(120deg,#7c3aed,#2563eb,#db2777);color:white;padding:12px 16px;font-weight:750;font-size:15px;cursor:pointer;box-shadow:0 5px 14px #0004;transition:transform .15s,filter .15s}button:hover,.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button.secondary{background:linear-gradient(120deg,#0e7490,#2563eb);color:white}button.danger{background:linear-gradient(120deg,#be123c,#ea580c);color:white}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px;border:1px solid #70549a;border-radius:10px;font:inherit;margin:6px 0 12px;background:#100b24;color:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#f0abfc;box-shadow:0 0 0 3px #a855f733}select option{background:#21163f;color:#fff}
+label{font-weight:600;font-size:14px} .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.hidden{display:none!important}.question{padding:14px;background:linear-gradient(135deg,#241844,#172b4d);border:1px solid #5b4780;border-radius:13px;margin:12px 0}
+.option{display:flex;align-items:flex-start;gap:9px;font-weight:400;margin:10px 0}.option input{width:auto;margin:3px 0}
+.statrow{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:130px;background:linear-gradient(135deg,#4c1d95,#1d4ed8 58%,#be185d);border:1px solid #ffffff25;border-radius:14px;padding:14px;color:white}.stat b{display:block;font-size:25px;color:#fde68a}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#38215f;color:#fce7ff}
+.notice{background:linear-gradient(120deg,#78350f,#92400e);border:1px solid #fbbf24;padding:12px;border-radius:10px;font-size:13px;color:#fffbeb}
+.success{color:#6ee7b7;font-weight:800}.error{color:#fda4af;font-weight:800}
+footer{text-align:center;color:#b9a8df;font-size:12px;padding:20px}
+@media(max-width:560px){.card{padding:15px}th,td{padding:7px;font-size:12px}}
+
+.theme-toggle{margin-top:14px;background:linear-gradient(120deg,#f8fafc,#fde68a);color:#312e81;border:1px solid #fff7;box-shadow:0 4px 14px #16052b55}
+body.light-mode{--bg:#f4f7ff;--ink:#172033;--muted:#64748b;--line:#dce3ef;background:radial-gradient(circle at 10% 5%,#e9d5ff 0,transparent 32%),radial-gradient(circle at 95% 20%,#bfdbfe 0,transparent 30%),linear-gradient(135deg,#f8faff,#eef2ff 55%,#fff1f7);color:#172033}
+body.light-mode .card{background:linear-gradient(145deg,#ffffff,#f5f3ff 60%,#eff6ff);border-color:#d7c8f3;box-shadow:0 10px 28px #24345b14}
+body.light-mode .question{background:linear-gradient(135deg,#fff,#f1f5ff);border-color:#d8dff0}
+body.light-mode input,body.light-mode select,body.light-mode textarea{background:#fff;color:#172033;border-color:#cbd5e1}
+body.light-mode select option{background:#fff;color:#172033}
+body.light-mode .stat{background:linear-gradient(135deg,#ede9fe,#dbeafe 58%,#fce7f3);border-color:#d8c9f5;color:#312e81}
+body.light-mode .stat b{color:#6d28d9}
+body.light-mode th{background:#e9e4ff;color:#312e81}
+body.light-mode td{color:#172033}
+body.light-mode .notice{background:linear-gradient(120deg,#fff7ed,#fef3c7);border-color:#f3d28a;color:#854d0e}
+body.light-mode footer{color:#64748b}
+body.light-mode .muted{color:#64748b}
+body.light-mode .option{color:#172033}
+body.light-mode label{color:#26324a}
+body.light-mode .success{color:#047857}
+body.light-mode .error{color:#be123c}
+
+
+/* Larger, easier-to-read text */
+body{font-size:18px}
+header p{font-size:17px}
+h2{font-size:24px}
+.muted{font-size:16px}
+label{font-size:16px}
+button,.btn{font-size:17px}
+input,select,textarea{font-size:17px}
+.question{font-size:17px}
+.option{font-size:16px}
+table{font-size:16px}
+th,td{padding:12px}
+.notice{font-size:15px}
+footer{font-size:14px}
+@media(max-width:560px){th,td{padding:8px;font-size:14px}}
+
+
+/* COMMERCE WORLD — VIP premium redesign */
+:root{
+  --navy:#090b13;--blue:#b88a32;--bg:#080a10;--ink:#fff9e9;
+  --muted:#c9c0aa;--line:#6d5527;--green:#5ee0a0;--red:#fb7185;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(190,145,55,.20),transparent 35%),
+    radial-gradient(ellipse at 90% 18%,rgba(92,69,27,.22),transparent 32%),
+    linear-gradient(135deg,#07090e,#11131b 55%,#080a10);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.1px;
+}
+header{
+  position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#090a0e 0%,#211a0d 48%,#080a10 100%);
+  border-bottom:1px solid #c69b45;
+  box-shadow:0 12px 42px #000b,inset 0 -1px 0 #f5d78a33;
+  padding:34px 16px 28px;
+}
+header:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 20%,#f8df9a12 48%,transparent 72%);
+}
+header h1{
+  position:relative;color:#f5d98c;
+  font-size:clamp(30px,6vw,44px);letter-spacing:3px;
+  text-shadow:0 2px 18px #d6a94a55;
+}
+header p{position:relative;color:#e8d7ad;letter-spacing:1px}
+.card{
+  background:linear-gradient(145deg,rgba(28,27,25,.97),rgba(15,17,23,.98) 65%,rgba(32,25,14,.96));
+  border:1px solid #80642f;border-radius:20px;
+  box-shadow:0 14px 38px #0008,inset 0 1px 0 #fff2;
+  padding:22px;
+}
+h2{color:#f1d58f;letter-spacing:.35px}
+button,.btn{
+  background:linear-gradient(115deg,#f1d58f,#c18a2e 52%,#8b6424);
+  color:#17120a;border:1px solid #f8e4ae;border-radius:12px;
+  box-shadow:0 6px 18px #0007,inset 0 1px 0 #fff8;
+  font-weight:800;
+}
+button:hover,.btn:hover{filter:brightness(1.1);box-shadow:0 8px 22px #b88a3244}
+button.secondary{background:linear-gradient(115deg,#303642,#171c27);color:#f4e5bd;border-color:#71603d}
+button.danger{background:linear-gradient(115deg,#a52b36,#6f1726);color:#fff;border-color:#d66b70}
+input,select,textarea{
+  background:#0b0e15;color:#fff8e8;border:1px solid #66532f;border-radius:12px;
+}
+input:focus,select:focus,textarea:focus{border-color:#e4bf68;box-shadow:0 0 0 3px #c69b4528}
+.question{
+  background:linear-gradient(135deg,#1b1c22,#121722);
+  border:1px solid #5d4a2b;border-radius:15px;
+}
+.stat{
+  background:linear-gradient(135deg,#3b2b12,#1b1b20 62%,#29200f);
+  border:1px solid #a17a34;border-radius:16px;
+}
+.stat b{color:#f4d88e}
+th{background:linear-gradient(90deg,#463516,#2b2418);color:#f7e4b5}
+th,td{border-bottom:1px solid #514328}
+.notice{
+  background:linear-gradient(120deg,#3b2b12,#241d12);
+  border:1px solid #c69b45;color:#ffedc2;border-radius:12px;
+}
+footer{color:#b9aa86}
+.theme-toggle{background:linear-gradient(115deg,#f8e8bd,#c99a43);color:#211707}
+body.light-mode{
+  --ink:#242016;--muted:#655d4c;--line:#d8c69e;
+  background:linear-gradient(135deg,#f8f4e9,#eee6d3 55%,#fffaf0);
+  color:#242016;
+}
+body.light-mode header{background:linear-gradient(115deg,#272116,#59431d,#211b12)}
+body.light-mode .card{background:linear-gradient(145deg,#fffdf7,#f6efdf);border-color:#d2b875;box-shadow:0 12px 30px #5a48201a}
+body.light-mode h2{color:#74551c}
+body.light-mode .question{background:linear-gradient(135deg,#fffdf8,#f2ead8);border-color:#ddc995}
+body.light-mode input,body.light-mode select,body.light-mode textarea{background:#fffdf8;color:#242016;border-color:#d4c49f}
+body.light-mode .stat{background:linear-gradient(135deg,#f6e8c4,#fff8e8);color:#302515}
+body.light-mode .stat b{color:#805b19}
+body.light-mode th{background:#e9d9b3;color:#4c3815}
+body.light-mode td{color:#302a1d}
+body.light-mode .notice{background:#fff4d8;color:#6a4a12;border-color:#d6b45d}
+body.light-mode .question,body.light-mode .option,body.light-mode label{color:#302a1d}
+@media(max-width:560px){
+  main{padding:0 10px}
+  .card{padding:17px;border-radius:16px}
+  header{padding:28px 12px 24px}
+  header h1{letter-spacing:2px}
+  .grid{grid-template-columns:1fr}
+  .stat{min-width:110px}
+}
+
+
+/* Premium Commerce World wordmark */
+.vip-header{padding:28px 16px 25px!important}
+.brand-crown{font-size:28px;line-height:1;color:#ffe6a3;margin:0 auto 7px;
+  text-shadow:0 0 16px #f4d18499}
+.vip-header .brand-title{
+  display:flex;justify-content:center;align-items:baseline;gap:clamp(7px,2vw,15px);
+  flex-wrap:wrap;margin:0 auto!important;line-height:1.05;
+  font-family:Georgia,"Times New Roman",serif;font-weight:900;
+  font-size:clamp(31px,7.5vw,58px)!important;letter-spacing:clamp(1px,.7vw,5px)!important;
+  text-shadow:0 3px 0 #624719,0 8px 24px #0009!important;
+}
+.brand-title span{
+  color:#fff4d1;
+  background:linear-gradient(180deg,#fff9df 5%,#f4d58b 48%,#b9822c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.brand-title em{
+  font-style:normal;color:#f9e5ae;
+  border:1px solid #f0d18a;border-radius:7px;padding:2px 9px 5px;
+  background:linear-gradient(135deg,#3a2a10aa,#0b0b0bcc);
+  box-shadow:inset 0 1px 0 #fff5,0 4px 15px #0005;
+}
+.brand-line{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 5px}
+.brand-line span{width:clamp(42px,13vw,100px);height:1px;background:linear-gradient(90deg,transparent,#f3d58e)}
+.brand-line span:last-child{transform:scaleX(-1)}
+.brand-line b{color:#ffe5a1;font-size:12px}
+.vip-header .brand-tagline{
+  margin:4px 0 0;color:#f6dda5;font-size:10px;font-weight:800;
+  letter-spacing:clamp(2px,.65vw,4px)
+}
+.vip-header .brand-subtitle{margin:8px 0 13px;color:#fff0c9;font-weight:600}
+.vip-header .theme-toggle{position:relative}
+@media(max-width:390px){
+  .vip-header .brand-title{gap:6px;letter-spacing:1px!important}
+  .brand-title em{padding:2px 6px 4px}
+  .vip-header .brand-tagline{letter-spacing:1.5px}
+}
+
+
+.password-field{display:flex;align-items:stretch;gap:8px;width:100%;margin:6px 0 14px}
+.password-field input{flex:1;min-width:0;margin:0}
+.password-field .password-toggle{flex:0 0 auto;min-width:76px;padding:10px 14px}
+
+</style>
+</head>
+<body>
+<header class="vip-header">
+<div class="brand-crown" aria-hidden="true">♛</div>
+<h1 class="brand-title"><span>COMMERCE</span><em>WORLD</em></h1>
+<div class="brand-line"><span></span><b>✦</b><span></span></div>
+<p class="brand-tagline">THE PREMIUM LEARNING EXPERIENCE</p>
+<p class="brand-subtitle">Student Test Portal · Class 9–12</p>
+<button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" type="button">☀️ Light Mode</button>
+</header>
+<main>
+<section id="home" class="card">
+<h2>स्वागत है!</h2><p class="muted">अपना विकल्प चुनें।</p>
+<div class="grid">
+<button onclick="show('studentStart')">Student Test</button>
+<button class="secondary" onclick="show('resultLookup')">अपना Result देखें</button>
+<button class="secondary" onclick="show('adminLogin')">Admin Login</button>
+</div>
+</section>
+
+<section id="studentStart" class="card hidden">
+<h2>Student Test</h2>
+<label>विद्यार्थी का नाम</label><input id="studentName" placeholder="अपना पूरा नाम लिखें">
+<label>कक्षा</label><select id="studentClass"><option value="">कक्षा चुनें</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+<div id="testIntro" class="muted">Admin द्वारा जोड़े गए प्रश्न यहाँ दिखेंगे।</div>
+<div class="actions"><button onclick="beginTest()">टेस्ट शुरू करें</button><button class="secondary" onclick="show('home')">वापस</button></div>
+</section>
+
+<section id="testArea" class="card hidden">
+<h2>आपका टेस्ट</h2><div id="questionList"></div>
+<div class="actions"><button onclick="submitTest()">टेस्ट सबमिट करें</button><button class="secondary" onclick="show('home')">बाहर जाएँ</button></div>
+</section>
+
+<section id="studentResult" class="card hidden">
+<h2>आपका Result</h2><div id="resultDetails"></div>
+<div class="actions"><button class="secondary" onclick="show('home')">Home</button></div>
+</section>
+
+<section id="resultLookup" class="card hidden">
+<h2>अपना Result देखें</h2><p class="muted">टेस्ट सबमिट करने पर मिला Result Code डालें।</p>
+<label>Result Code</label><input id="lookupCode" placeholder="जैसे CW-123456">
+<div class="actions"><button onclick="lookupResult()">Result देखें</button><button class="secondary" onclick="show('home')">वापस</button></div><p id="lookupMsg"></p>
+</section>
+
+<section id="adminLogin" class="card hidden">
+<h2>Admin Login 🔐</h2>
+<div id="setupHint" class="notice hidden">पहली बार उपयोग कर रहे हैं? Admin account बनाइए। Username और मजबूत Password सेट करें।</div>
+<label>Username</label><input id="adminUser" autocomplete="username" placeholder="Admin username">
+<label>Password</label>
+<div class="password-field">
+  <input id="adminPass" type="password" autocomplete="current-password" placeholder="Admin password">
+  <button type="button" class="password-toggle secondary" id="passwordToggle" onclick="toggleAdminPassword()" aria-label="Show password" aria-pressed="false">Show</button>
+</div>
+<div class="actions"><button id="adminLoginBtn" onclick="adminLogin()">Login</button><button class="secondary" onclick="show('home')">वापस</button></div><p id="loginMsg"></p>
+</section>
+
+<section id="adminPanel" class="hidden">
+<div class="card"><h2>Admin Dashboard</h2><div class="statrow"><div class="stat"><b id="qCount">0</b><span>कुल प्रश्न</span></div><div class="stat"><b id="rCount">0</b><span>कुल सबमिशन</span></div></div>
+<div class="actions"><button onclick="show('addQuestion')">+ प्रश्न जोड़ें</button><button class="secondary" onclick="renderResults()">Results Refresh</button><button class="secondary" onclick="exportResults()">Results CSV</button><button class="danger" onclick="adminLogout()">Logout</button></div></div>
+<div class="card"><h2>सभी विद्यार्थियों के Results</h2><div id="resultsTable"></div></div>
+<div class="card"><h2>प्रश्न सूची</h2><div id="questionAdminList"></div></div>
+</section>
+
+<section id="addQuestion" class="card hidden">
+<h2>नया प्रश्न जोड़ें</h2>
+<label>किस कक्षा के लिए प्रश्न है?</label>
+<select id="questionClass"><option value="9">कक्षा 9</option><option value="10" selected>कक्षा 10</option><option value="11">कक्षा 11</option><option value="12">कक्षा 12</option><option value="all">सभी कक्षाएँ</option></select>
+<label>प्रश्न</label><textarea id="newQuestion" rows="3" placeholder="प्रश्न लिखें"></textarea>
+<div class="grid"><div><label>Option A</label><input id="optA"></div><div><label>Option B</label><input id="optB"></div><div><label>Option C</label><input id="optC"></div><div><label>Option D</label><input id="optD"></div></div>
+<label>सही उत्तर</label><select id="correct"><option value="">सही विकल्प चुनें</option><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<div class="actions"><button onclick="addQuestion()">प्रश्न Save करें</button><button class="secondary" onclick="openAdmin()">वापस</button></div><p id="addMsg"></p>
+</section>
+<footer>COMMERCE WORLD · Simple Test Portal<br>यह HTML डेमो है; असली ऑनलाइन उपयोग के लिए सुरक्षित server/database login आवश्यक है।</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+
+function applyTheme(mode){
+  const light = mode === 'light';
+  document.body.classList.toggle('light-mode', light);
+  const btn = $('themeToggle');
+  if(btn) btn.textContent = light ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+function toggleTheme(){
+  const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+  localStorage.setItem('cw_theme', next);
+  applyTheme(next);
+}
+
+
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let questions=read('cw_questions',[]),results=read('cw_results',[]),activeQuestions=[],currentStudent=null;
+applyTheme(localStorage.getItem('cw_theme') || 'dark');
+function show(id){['home','studentStart','testArea','studentResult','resultLookup','adminLogin','adminPanel','addQuestion'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');if(id==='adminLogin')setupAdminUI();if(id==='studentStart')$('testIntro').textContent=questions.length?`${questions.length} प्रश्न उपलब्ध हैं।`:'अभी कोई प्रश्न उपलब्ध नहीं है।';}
+function setupAdminUI(){$('setupHint').classList.add('hidden');$('adminLoginBtn').textContent='Login';$('loginMsg').textContent='';}
+function adminLogin(){let u=$('adminUser').value.trim(),p=$('adminPass').value;if(u==='arise'&&p==='titan123'){openAdmin()}else{$('loginMsg').textContent='गलत Username या Password।';$('loginMsg').className='error'}}
+function openAdmin(){show('adminPanel');renderAdmin()}
+function adminLogout(){show('home');$('adminUser').value='';$('adminPass').value=''}
+function renderAdmin(){$('qCount').textContent=questions.length;$('rCount').textContent=results.length;renderResults();$('questionAdminList').innerHTML=questions.length?questions.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.q)}</b><div class="muted">कक्षा: ${q.cls==='all'?'सभी कक्षाएँ':(q.cls||'पुराना प्रश्न')} · सही उत्तर: ${'ABCD'[q.a]}</div><button class="danger" onclick="deleteQuestion(${i})">Delete</button></div>`).join(''):'<p class="muted">अभी कोई प्रश्न नहीं है।</p>'}
+function addQuestion(){let q=$('newQuestion').value.trim(),cls=$('questionClass').value,opts=[$('optA').value.trim(),$('optB').value.trim(),$('optC').value.trim(),$('optD').value.trim()],a=$('correct').value;if(!q||opts.some(x=>!x)||a===''){$('addMsg').textContent='सभी जानकारी भरें।';$('addMsg').className='error';return}questions.push({q,cls,opts,a:+a});write('cw_questions',questions);['newQuestion','optA','optB','optC','optD'].forEach(x=>$(x).value='');$('correct').value='';$('addMsg').textContent='प्रश्न Save हो गया!';$('addMsg').className='success';}
+function deleteQuestion(i){if(confirm('यह प्रश्न हटाएँ?')){questions.splice(i,1);write('cw_questions',questions);renderAdmin()}}
+function beginTest(){let name=$('studentName').value.trim(),cls=$('studentClass').value;if(!name||!cls){alert('नाम और कक्षा भरें।');return}let classQuestions=questions.filter(q=>!q.cls||q.cls==='all'||q.cls===cls);if(!classQuestions.length){alert('आपकी कक्षा के लिए अभी प्रश्न उपलब्ध नहीं हैं। Admin से प्रश्न जोड़ने को कहें।');return}currentStudent={name,cls};activeQuestions=classQuestions.map((q,i)=>({...q,original:i}));$('questionList').innerHTML=activeQuestions.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.q)}</b>${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${'ABCD'[j]}. ${esc(o)}</span></label>`).join('')}</div>`).join('');show('testArea')}
+function displayResult(item, includeCode=false){$('resultDetails').innerHTML=`<div class="statrow"><div class="stat"><b>${item.score}/${item.total}</b><span>Marks</span></div><div class="stat"><b>${item.pct}%</b><span>Percentage</span></div></div><p><b>नाम:</b> ${esc(item.name)}<br><b>कक्षा:</b> ${esc(item.cls)}<br><b>Result:</b> ${item.pct>=33?'Pass':'Needs Improvement'}<br><b>तारीख:</b> ${esc(item.date||'')}</p>${includeCode?`<div class="notice">आपका Result Code: <b>${esc(item.code)}</b><br>इसे सुरक्षित रखें। इसी कोड से अपना रिजल्ट दोबारा देख सकते हैं।</div>`:''}`;show('studentResult')}
+function submitTest(){if(!currentStudent||!activeQuestions.length){alert('पहले टेस्ट शुरू करें।');return}if(!confirm('क्या आप टेस्ट सबमिट करना चाहते हैं?'))return;let score=0;activeQuestions.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`);if(v&&+v.value===q.a)score++});let code='CW-'+Math.random().toString(36).slice(2,8).toUpperCase();let item={name:currentStudent.name,cls:currentStudent.cls,score,total:activeQuestions.length,pct:Math.round(score/activeQuestions.length*10000)/100,code,date:new Date().toLocaleString('hi-IN')};results.push(item);write('cw_results',results);displayResult(item,true);currentStudent=null}
+function lookupResult(){let code=$('lookupCode').value.trim().toUpperCase(),r=results.find(x=>x.code===code);if(!r){$('lookupMsg').textContent='Result नहीं मिला। इसी मोबाइल/ब्राउज़र में टेस्ट देने के बाद मिला सही Result Code डालें।';$('lookupMsg').className='error';return}displayResult(r,false)}
+function renderResults(){$('rCount').textContent=results.length;$('resultsTable').innerHTML=results.length?`<div style="overflow-x:auto"><table><thead><tr><th>नाम</th><th>कक्षा</th><th>Marks</th><th>%</th><th>Result</th><th>तारीख</th><th>Action</th></tr></thead><tbody>${results.map((r,i)=>`<tr><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${r.score}/${r.total}</td><td>${r.pct}%</td><td>${r.pct>=33?'Pass':'Needs Improvement'}</td><td>${esc(r.date)}</td><td><button class="danger" onclick="deleteResult(${i})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">अभी कोई विद्यार्थी टेस्ट नहीं दिया है।</p>'}
+function deleteResult(i){if(!Number.isInteger(i)||i<0||i>=results.length)return;if(confirm('क्या आप इस विद्यार्थी का रिजल्ट हटाना चाहते हैं?')){results.splice(i,1);write('cw_results',results);renderResults();}}
+function exportResults(){let rows=[['Name','Class','Marks','Total','Percentage','Result','Result Code','Date'],...results.map(r=>[r.name,r.cls,r.score,r.total,r.pct,r.pct>=33?'Pass':'Needs Improvement',r.code,r.date])];let csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='commerce-world-results.csv';a.click();URL.revokeObjectURL(a.href)}
+function renderAdmin(){ $('qCount').textContent=questions.length;renderResults();$('questionAdminList').innerHTML=questions.length?questions.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.q)}</b><div class="muted">कक्षा: ${q.cls==='all'?'सभी कक्षाएँ':(q.cls||'पुराना प्रश्न')} · सही उत्तर: ${'ABCD'[q.a]}</div><button class="danger" onclick="deleteQuestion(${i})">Delete</button></div>`).join(''):'<p class="muted">अभी कोई प्रश्न नहीं है।</p>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function toggleAdminPassword(){
+  const field=$('adminPass'),btn=$('passwordToggle');
+  if(!field||!btn)return;
+  const reveal=field.type==='password';
+  field.type=reveal?'text':'password';
+  btn.textContent=reveal?'Hide':'Show';
+  btn.setAttribute('aria-label',reveal?'Hide password':'Show password');
+  btn.setAttribute('aria-pressed',String(reveal));
+}
+
+</script>
+</body></html>
